@@ -4,186 +4,133 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Кристина — вёрстка лендингов за 3 дня | Санкт-Петербург</title>
-<meta name="description" content="Сверстаю лендинг за 3 дня: адаптив, анимация, 2 круга правок бесплатно. Примеры работ — кофейня, фотограф, студия йоги.">
+<meta name="description" content="Сверстаю лендинг за 3 дня: адаптив, анимация, 2 круга правок бесплатно. Первым 3 клиентам — скидка 20%. Живые примеры работ внутри.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --cream:#FBF7F2; --sand:#F4EBE2; --blush:#F6E4DD; --rose:#C98F8A; --rose-deep:#A9645F;
-  --ink:#463B41; --ink-soft:#8B7E84; --white:#FFFFFF; --leaf:#8FAE9B; --gold:#C9A96A;
+  --cream:#FBF7F2; --sand:#F3EAE1; --blush:#F5E3DC; --rose:#C98F8A; --rose-deep:#B27671;
+  --ink:#4A4148; --ink-soft:#8A7F86; --white:#FFFFFF; --leaf:#9DB1A2; --leaf-deep:#6E8774;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{font-family:'PT Sans',Arial,sans-serif;font-size:17px;line-height:1.7;color:var(--ink);background:var(--cream);overflow-x:hidden}
-.wrap{max-width:1060px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600}
+body{font-family:'PT Sans',Arial,sans-serif;font-size:17px;line-height:1.7;color:var(--ink);background:var(--cream)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif}
 
-/* ---------- offer bar ---------- */
-.offer-bar{background:linear-gradient(90deg,var(--rose-deep),var(--rose));color:#fff;text-align:center;padding:10px 16px;font-size:14.5px;letter-spacing:.2px}
-.offer-bar strong{font-weight:700}
+nav{position:sticky;top:0;z-index:10;background:rgba(251,247,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,143,138,.18)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px}
+nav .logo{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--rose-deep);text-decoration:none}
+nav a.link{color:var(--ink);text-decoration:none;margin-left:26px;font-size:15px}
+nav a.link:hover{opacity:.7}
 
-/* ---------- nav ---------- */
-nav{position:sticky;top:0;z-index:10;background:rgba(251,247,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,143,138,.16)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:13px 24px}
-nav .logo{font-family:'Cormorant Garamond',Georgia,serif;font-size:25px;font-weight:600;color:var(--rose-deep);text-decoration:none;letter-spacing:.5px}
-nav .logo span{color:var(--leaf)}
-nav .links a{color:var(--ink);text-decoration:none;margin-left:26px;font-size:15px;transition:color .2s}
-nav .links a:hover{color:var(--rose-deep)}
-nav .links a.cta-mini{background:var(--rose);color:#fff;padding:8px 20px;border-radius:999px;margin-left:20px;transition:transform .2s,background .2s}
-nav .links a.cta-mini:hover{background:var(--rose-deep);transform:translateY(-1px)}
+.offer-bar{background:var(--rose-deep);color:#fff;text-align:center;padding:10px 16px;font-size:14.5px}
 
-/* ---------- hero ---------- */
-.hero{position:relative;padding:96px 0 104px;text-align:center;overflow:hidden}
-.hero .blob{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;pointer-events:none}
-.hero .b1{width:420px;height:420px;background:rgba(201,143,138,.35);top:-120px;left:-100px}
-.hero .b2{width:460px;height:460px;background:rgba(143,174,155,.3);bottom:-160px;right:-120px}
-.hero .b3{width:260px;height:260px;background:rgba(201,169,106,.25);top:40%;left:60%}
+.hero{position:relative;padding:88px 0 72px;overflow:hidden;text-align:center}
+.hero::before{content:'';position:absolute;inset:0;background:
+  radial-gradient(600px 300px at 18% 18%, rgba(201,143,138,.20), transparent 70%),
+  radial-gradient(700px 350px at 85% 72%, rgba(157,177,162,.18), transparent 70%)}
 .hero .wrap{position:relative}
-.eyebrow{display:inline-block;font-size:12.5px;letter-spacing:2.6px;text-transform:uppercase;color:var(--rose-deep);border:1px solid rgba(201,143,138,.45);border-radius:999px;padding:7px 20px;margin-bottom:26px;background:rgba(255,255,255,.5)}
-.hero h1{font-size:clamp(38px,5.8vw,62px);font-weight:600;line-height:1.12;margin-bottom:20px}
+.eyebrow{display:inline-block;font-size:13px;letter-spacing:2.5px;text-transform:uppercase;color:var(--rose-deep);border:1px solid rgba(201,143,138,.45);border-radius:999px;padding:7px 18px;margin-bottom:22px}
+.hero h1{font-size:clamp(36px,5.6vw,58px);font-weight:600;line-height:1.15;margin-bottom:16px}
 .hero h1 em{font-style:italic;color:var(--rose-deep)}
-.hero p{font-size:clamp(17px,2.2vw,20px);color:var(--ink-soft);max-width:560px;margin:0 auto 14px}
-.hero .small{font-size:14.5px;color:var(--ink-soft);opacity:.85;margin-bottom:34px}
-.btn{display:inline-block;padding:16px 38px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;transition:transform .2s,box-shadow .2s,background .2s}
-.btn-primary{background:linear-gradient(135deg,var(--rose),var(--rose-deep));color:#fff;box-shadow:0 10px 26px rgba(169,100,95,.35)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 32px rgba(169,100,95,.45)}
-.btn-outline{color:var(--rose-deep);border:1.5px solid rgba(201,143,138,.55);margin-left:12px}
-.btn-outline:hover{transform:translateY(-2px);background:rgba(201,143,138,.1)}
-.trust-row{display:flex;justify-content:center;gap:44px;flex-wrap:wrap;margin-top:48px}
-.trust-row div{font-size:14.5px;color:var(--ink-soft)}
-.trust-row b{display:block;font-family:'Cormorant Garamond',Georgia,serif;font-size:34px;color:var(--rose-deep);line-height:1.1;margin-bottom:2px}
-.orn{display:block;margin:34px auto 0;color:var(--gold)}
+.hero p{font-size:clamp(17px,2.2vw,20px);color:var(--ink-soft);max-width:560px;margin:0 auto 30px}
+.hero .small{font-size:14px;margin-bottom:34px;color:var(--ink-soft)}
+.btn{display:inline-block;padding:15px 36px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;transition:transform .2s,box-shadow .2s}
+.btn-primary{background:var(--rose);color:#fff;box-shadow:0 8px 22px rgba(201,143,138,.35)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(201,143,138,.45)}
+.btn-outline{color:var(--rose-deep);border:1px solid rgba(201,143,138,.5);margin-left:12px}
+.btn-outline:hover{transform:translateY(-2px)}
+.trust-row{display:flex;justify-content:center;gap:34px;flex-wrap:wrap;margin-top:40px;font-size:15px}
+.trust-row b{display:block;font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--rose-deep);line-height:1}
 
-/* ---------- sections ---------- */
-section{padding:84px 0}
-.sec-head{text-align:center;margin-bottom:50px}
-.sec-title{font-size:clamp(30px,4.4vw,42px);font-weight:600}
-.sec-title em{font-style:italic;color:var(--rose-deep)}
-.sec-sub{color:var(--ink-soft);margin-top:10px;max-width:560px;margin-left:auto;margin-right:auto}
-.orn-line{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px;color:var(--gold)}
-.orn-line::before,.orn-line::after{content:'';width:56px;height:1px;background:rgba(201,169,106,.5)}
+section{padding:76px 0}
+.sec-head{text-align:center;margin-bottom:44px}
+.sec-title{font-size:clamp(30px,4.5vw,40px);font-weight:600}
+.sec-sub{color:var(--ink-soft);margin-top:8px}
+.ornament{color:var(--rose);font-size:18px;letter-spacing:8px;margin-top:14px;opacity:.7}
 
-/* ---------- works ---------- */
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-@media(max-width:860px){.cards{grid-template-columns:1fr;max-width:420px;margin:0 auto}}
-.card{background:var(--white);border-radius:26px;overflow:hidden;text-decoration:none;color:inherit;display:block;box-shadow:0 8px 28px rgba(70,59,65,.08);transition:transform .25s,box-shadow .25s}
-.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(70,59,65,.14)}
-.card-preview{height:190px;display:flex;align-items:center;justify-content:center;position:relative}
-.card-preview::after{content:'';position:absolute;inset:0;background:radial-gradient(220px 120px at 50% 115%,rgba(255,255,255,.55),transparent 70%)}
-.pv-coffee{background:linear-gradient(140deg,#EFDCC4,#F8F0E4)}
-.pv-photo{background:linear-gradient(140deg,#EBD6D1,#F6EAE6)}
-.pv-yoga{background:linear-gradient(140deg,#DCE6DC,#EFF3EC)}
-.card-body{padding:24px 26px 28px}
-.card-body h3{font-size:24px;font-weight:600;margin-bottom:7px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
+.card{background:var(--white);border-radius:24px;overflow:hidden;text-decoration:none;color:inherit;display:block;box-shadow:0 6px 24px rgba(74,65,72,.07);transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(74,65,72,.12)}
+.card-preview{height:170px;display:flex;align-items:center;justify-content:center}
+.card-preview svg{width:120px;height:120px}
+.pv-coffee{background:linear-gradient(135deg,#EAD9C8,#F6EEE3)}
+.pv-photo{background:linear-gradient(135deg,#E8D5D0,#F4E7E4)}
+.pv-yoga{background:linear-gradient(135deg,#D9E2DA,#EDF2EC)}
+.card-body{padding:20px 24px 24px}
+.card-body h3{font-size:23px;font-weight:600;margin-bottom:6px}
 .card-body p{font-size:15px;color:var(--ink-soft)}
-.card-tag{display:inline-block;font-size:11.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--rose-deep);margin-bottom:9px}
-.card-link{display:inline-block;margin-top:12px;font-size:14px;font-weight:700;color:var(--rose-deep)}
+.card-case{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(74,65,72,.16);font-size:14.5px}
+.card-case strong{color:var(--leaf-deep)}
+.card-open{display:inline-block;margin-top:12px;font-size:14px;font-weight:700;color:var(--rose-deep)}
 
-/* ---------- prices ---------- */
-.prices-shell{background:linear-gradient(160deg,var(--sand),#EFE3DA);border-radius:44px;padding:8px}
-.prices-inner{padding:52px 36px 60px}
-.price-card{background:var(--white);border-radius:26px;padding:34px 30px;display:flex;flex-direction:column;gap:10px;box-shadow:0 8px 26px rgba(70,59,65,.07);position:relative;transition:transform .25s,box-shadow .25s}
-.price-card:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(70,59,65,.12)}
-.price-card h3{font-size:25px;font-weight:600}
-.price{font-family:'Cormorant Garamond',Georgia,serif;font-size:42px;font-weight:700;line-height:1;color:var(--rose-deep)}
+.prices-bg{background:var(--sand);border-radius:40px}
+.price-card{background:var(--white);border-radius:24px;padding:30px 28px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 24px rgba(74,65,72,.06)}
+.price-card h3{font-size:24px;font-weight:600}
+.price{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:700;line-height:1}
 .price s{font-size:20px;color:var(--ink-soft);font-weight:400;margin-right:8px}
-.price-card ul{list-style:none;font-size:15px;margin-top:4px}
-.price-card li{padding:7px 0;border-bottom:1px dashed rgba(70,59,65,.14)}
-.price-card li:last-child{border-bottom:none}
-.price-card li::before{content:'✓  ';color:var(--leaf);font-weight:700}
+.price-card ul{list-style:none;font-size:15px}
+.price-card li{padding:5px 0;border-bottom:1px dashed rgba(74,65,72,.14)}
+.price-card li::before{content:'✓  ';color:var(--leaf-deep);font-weight:700}
 .price-card .btn{margin-top:auto;text-align:center}
-.price-card.featured{background:linear-gradient(160deg,#C98F8A,#A9645F);color:#fff;box-shadow:0 16px 38px rgba(169,100,95,.4)}
-.price-card.featured .price{color:#fff}
-.price-card.featured li{border-color:rgba(255,255,255,.28)}
-.price-card.featured li::before{color:#F6E4DD}
-.price-card.featured .btn{background:#fff;color:var(--rose-deep);box-shadow:none}
-.ribbon{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--gold);color:#fff;border-radius:999px;font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;padding:6px 16px;white-space:nowrap}
 
-/* ---------- reviews ---------- */
-.review-card{background:var(--white);border-radius:26px;padding:30px 28px;box-shadow:0 8px 26px rgba(70,59,65,.07);display:flex;flex-direction:column}
-.review-card p{font-style:italic;font-size:15.5px;color:var(--ink);flex:1}
-.review-card p::before{content:'“';font-family:'Cormorant Garamond',Georgia,serif;font-size:52px;color:var(--rose);line-height:0;vertical-align:-14px;margin-right:4px}
-.who{display:flex;align-items:center;gap:12px;margin-top:20px}
-.who svg{flex:none}
-.who .n{font-weight:700;font-size:15px}
-.who .r{font-size:13px;color:var(--ink-soft)}
-.stars{color:var(--gold);letter-spacing:3px;font-size:16px;margin-bottom:14px}
+.trust .card{cursor:default}
+.trust .card:hover{transform:none}
+.trust-icon{width:46px;height:46px;border-radius:50%;background:rgba(157,177,162,.25);display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:20px}
+.trust .card-body h3{font-size:21px}
 
-/* ---------- steps ---------- */
-.steps{position:relative}
-.steps .step{display:flex;gap:22px;align-items:flex-start;background:var(--white);border-radius:22px;padding:24px 30px;box-shadow:0 6px 22px rgba(70,59,65,.06);margin-bottom:16px;position:relative}
-.step-num{font-family:'Cormorant Garamond',Georgia,serif;font-size:46px;font-weight:700;color:var(--rose);line-height:.9;min-width:52px;font-style:italic}
+.steps .step{display:flex;gap:20px;align-items:flex-start;background:var(--white);border-radius:20px;padding:20px 26px;box-shadow:0 6px 20px rgba(74,65,72,.06);margin-bottom:14px}
+.step-num{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:700;color:var(--rose);line-height:1;min-width:44px}
 .step strong{color:var(--rose-deep)}
 
-/* ---------- faq ---------- */
-.faq details{background:var(--white);border-radius:20px;padding:20px 26px;margin-bottom:14px;box-shadow:0 4px 16px rgba(70,59,65,.05);transition:box-shadow .2s}
-.faq details[open]{box-shadow:0 8px 24px rgba(70,59,65,.1)}
-.faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:'+';font-size:26px;color:var(--rose);font-weight:400;transition:transform .2s}
-.faq details[open] summary::after{transform:rotate(45deg)}
-.faq p{margin-top:12px;color:var(--ink-soft);font-size:15.5px}
+.faq details{background:var(--white);border-radius:18px;padding:18px 24px;margin-bottom:12px;box-shadow:0 4px 14px rgba(74,65,72,.05)}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{margin-top:10px;color:var(--ink-soft);font-size:15.5px}
 
-/* ---------- cta ---------- */
-.cta-shell{position:relative;background:linear-gradient(135deg,#F6E4DD,#EDD8CE);border-radius:44px;text-align:center;padding:74px 28px;overflow:hidden}
-.cta-shell::before{content:'';position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(255,255,255,.35);filter:blur(50px);top:-140px;right:-80px}
-.cta-shell::after{content:'';position:absolute;width:280px;height:280px;border-radius:50%;background:rgba(201,143,138,.25);filter:blur(50px);bottom:-120px;left:-60px}
-.cta-shell .wrap{position:relative}
-.cta h2{font-size:clamp(28px,4vw,40px);font-weight:600;margin-bottom:12px}
-.cta h2 em{font-style:italic;color:var(--rose-deep)}
-.cta p{color:var(--ink-soft);margin-bottom:28px}
-.cta .note{font-size:14px;margin-top:16px;color:var(--ink-soft)}
+.cta{background:linear-gradient(135deg,#F5E3DC,#EAD9D2);border-radius:40px;text-align:center;padding:64px 24px}
+.cta h2{font-size:clamp(28px,4vw,38px);font-weight:600;margin-bottom:10px}
+.cta p{color:var(--ink-soft);margin-bottom:26px}
+.cta .note{font-size:14px;margin-top:14px}
 
-footer{padding:38px 0 42px;text-align:center;font-size:14px;color:var(--ink-soft)}
-footer .foot-orn{color:var(--gold);margin-bottom:10px}
-
-/* ---------- reveal ---------- */
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
-.reveal.show{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.card,.price-card,.btn{transition:none}}
+footer{padding:34px 0;text-align:center;font-size:14px;color:var(--ink-soft)}
 
 @media(max-width:720px){
-  nav .links a:not(.cta-mini){display:none}
+  nav a.link{margin-left:14px;font-size:13px}
   .btn-outline{margin-left:0;margin-top:12px;display:block}
-  section{padding:56px 0}
-  .trust-row{gap:24px}
-  .hero{padding:64px 0 76px}
-  .prices-inner{padding:40px 20px 44px}
+  section{padding:52px 0}
+  .trust-row{gap:20px}
+  .prices-bg{border-radius:24px}
 }
+@media(prefers-reduced-motion:reduce){.card,.btn{transition:none}}
 </style>
 </head>
 <body>
 
-<div class="offer-bar">🌸 <strong>Первым трём клиентам в этом месяце — скидка 20%</strong> на любой лендинг</div>
+<div class="offer-bar">🌸 <strong>Первым 3 клиентам в декабре — скидка 20%</strong> на любой лендинг. Осталось 2 места.</div>
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="index.html">Кристина<span>.</span></a>
-    <div class="links">
-      <a href="#works">Работы</a>
-      <a href="#prices">Цены</a>
-      <a href="#reviews">Отзывы</a>
-      <a class="cta-mini" href="https://t.me/meowonlyyy" target="_blank" rel="noopener">Написать в Telegram</a>
+    <a class="logo" href="index.html">Кристина</a>
+    <div>
+      <a class="link" href="#works">Работы</a>
+      <a class="link" href="#prices">Цены</a>
+      <a class="link" href="#trust">Почему я</a>
+      <a class="link" href="#how">Процесс</a>
     </div>
   </div>
 </nav>
 
 <header class="hero">
-  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
   <div class="wrap">
-    <span class="eyebrow">Вёрстка лендингов · Санкт-Петербург</span>
-    <h1>Нежный лендинг,<br>который <em>продаёт за вас</em></h1>
-    <p>Чистый HTML/CSS, адаптив под телефон, плавная анимация. Сдаю за 3 дня, правки — бесплатно.</p>
-    <p class="small">Предоплата 50% · Начинаю в день обращения · Цена фиксируется до старта</p>
+    <span class="eyebrow">Вёрстка лендингов · СПб</span>
+    <h1>Лендинг, который<br>приводит клиентов, — <em>за 3 дня</em></h1>
+    <p>Верстаю страницы, на которые хочется нажать «заказать»: чистый код, адаптив под телефон, анимация без лагов.</p>
+    <p class="small">Правки бесплатно · Предоплата 50% · Начинаю в день обращения</p>
     <a class="btn btn-primary" href="https://t.me/meowonlyyy" target="_blank" rel="noopener">Написать в Telegram</a>
-    <svg class="orn" width="150" height="18" viewBox="0 0 150 18" fill="none" aria-hidden="true">
-      <path d="M0 9h56" stroke="currentColor" stroke-width="1"/>
-      <path d="M75 2c3 4 3 9 0 14-3-5-3-10 0-14Z" stroke="currentColor" stroke-width="1.2"/>
-      <path d="M94 9h56" stroke="currentColor" stroke-width="1"/>
-    </svg>
     <div class="trust-row">
-      <div><b>3</b> проекта в портфолио</div>
+      <div><b>3</b> демо-проекта</div>
       <div><b>3 дня</b> средний срок сдачи</div>
       <div><b>2</b> круга правок бесплатно</div>
       <div><b>15 мин</b> время ответа</div>
@@ -193,59 +140,62 @@ footer .foot-orn{color:var(--gold);margin-bottom:10px}
 
 <section id="works">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <h2 class="sec-title">Работы, которые можно <em>открыть сейчас</em></h2>
-      <div class="orn-line">✿</div>
-      <p class="sec-sub">Это не скриншоты — живые страницы. Полистайте, оцените скорость и адаптив.</p>
+    <div class="sec-head">
+      <h2 class="sec-title">Демо-проекты — живые страницы</h2>
+      <p class="sec-sub">Я придумала три кейса и сверстала их сама: так показываю уровень вёрстки и вкус. Кликните по карточке — страница откроется целиком.</p>
+      <div class="ornament">✿ ✿ ✿</div>
     </div>
     <div class="cards">
-      <a class="card reveal" href="coffee-house.html">
+      <a class="card" href="coffee-house.html">
         <div class="card-preview pv-coffee">
-          <svg width="120" height="120" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-            <ellipse cx="60" cy="86" rx="30" ry="6" fill="#00000008"/>
-            <path d="M38 52h40v20a20 20 0 0 1-40 0V52Z" stroke="#A9645F" stroke-width="2.5" fill="#fff"/>
-            <path d="M78 56h6a8 8 0 0 1 0 16h-6" stroke="#A9645F" stroke-width="2.5"/>
-            <path d="M52 40c0-4 4-5 4-9M60 40c0-4 4-5 4-9M68 40c0-4 4-5 4-9" stroke="#C9A96A" stroke-width="2" stroke-linecap="round"/>
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <ellipse cx="50" cy="30" rx="3" ry="9" fill="none" stroke="#B27671" stroke-width="2.5" opacity=".55"/>
+            <ellipse cx="62" cy="26" rx="3" ry="7" fill="none" stroke="#B27671" stroke-width="2.5" opacity=".35"/>
+            <path d="M26 48 h40 v22 a10 10 0 0 1 -10 10 h-20 a10 10 0 0 1 -10 -10 z" fill="#FFF6EF" stroke="#B27671" stroke-width="2.5"/>
+            <path d="M66 50 h6 a7 7 0 0 1 0 14 h-6" fill="none" stroke="#B27671" stroke-width="2.5"/>
+            <ellipse cx="46" cy="48" rx="20" ry="4.5" fill="#EAD9C8" stroke="#B27671" stroke-width="2.5"/>
+            <ellipse cx="46" cy="48" rx="14" ry="3" fill="#C98F8A" opacity=".5"/>
+            <path d="M30 88 h32" stroke="#B27671" stroke-width="2.5" stroke-linecap="round"/>
           </svg>
         </div>
         <div class="card-body">
-          <span class="card-tag">Лендинг кофейни</span>
           <h3>Coffee House</h3>
-          <p>Тёплая страница с меню, атмосферным первым экраном и адаптивом под мобильные.</p>
-          <span class="card-link">Смотреть →</span>
+          <p>Тёплый лендинг кофейни с меню и атмосферным первым экраном.</p>
+          <div class="card-case"><strong>Задача:</strong> страница, которая ведёт на заказ кофе. <strong>Сделано:</strong> hero-блок, меню, адаптив под телефон.</div>
+          <span class="card-open">Открыть страницу →</span>
         </div>
       </a>
-      <a class="card reveal" href="photographer.html">
+      <a class="card" href="photographer.html">
         <div class="card-preview pv-photo">
-          <svg width="120" height="120" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-            <rect x="30" y="44" width="60" height="42" rx="8" stroke="#A9645F" stroke-width="2.5" fill="#fff"/>
-            <path d="M48 44l5-8h14l5 8" stroke="#A9645F" stroke-width="2.5" fill="none"/>
-            <circle cx="60" cy="65" r="12" stroke="#8FAE9B" stroke-width="2.5"/>
-            <circle cx="60" cy="65" r="5" stroke="#8FAE9B" stroke-width="2"/>
-            <circle cx="82" cy="52" r="2.5" fill="#C9A96A"/>
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <rect x="18" y="34" width="64" height="42" rx="8" fill="#FFF6EF" stroke="#B27671" stroke-width="2.5"/>
+            <path d="M36 34 l6 -10 h16 l6 10" fill="#FFF6EF" stroke="#B27671" stroke-width="2.5" stroke-linejoin="round"/>
+            <circle cx="50" cy="55" r="13" fill="#F4E7E4" stroke="#B27671" stroke-width="2.5"/>
+            <circle cx="50" cy="55" r="6" fill="#C98F8A" opacity=".55"/>
+            <circle cx="72" cy="44" r="3" fill="#9DB1A2"/>
           </svg>
         </div>
         <div class="card-body">
-          <span class="card-tag">Портфолио фотографа</span>
           <h3>Мари Тарасова</h3>
-          <p>Страница фотографа из Санкт-Петербурга: полноэкранный hero, сетка работ, запись.</p>
-          <span class="card-link">Смотреть →</span>
+          <p>Портфолио фотографа из Санкт-Петербурга с полноэкранным hero и сеткой работ.</p>
+          <div class="card-case"><strong>Задача:</strong> показать работы и привести на запись. <strong>Сделано:</strong> hero на весь экран, галерея, кнопка записи.</div>
+          <span class="card-open">Открыть страницу →</span>
         </div>
       </a>
-      <a class="card reveal" href="yoga-studio.html">
+      <a class="card" href="yoga-studio.html">
         <div class="card-preview pv-yoga">
-          <svg width="120" height="120" viewBox="0 0 120 120" fill="none" aria-hidden="true">
-            <path d="M60 78c-12-8-16-22-8-34 8 12 8 26 8 34Zm0 0c12-8 16-22 8-34-8 12-8 26-8 34Z" stroke="#8FAE9B" stroke-width="2.5" fill="#fff"/>
-            <path d="M60 78c-18-4-28-16-26-30 14 4 22 16 26 30Zm0 0c18-4 28-16 26-30-14 4-22 16-26 30Z" stroke="#8FAE9B" stroke-width="2.5" fill="#fff"/>
-            <circle cx="60" cy="60" r="4" fill="#C9A96A"/>
-            <path d="M40 88h40" stroke="#A9645F" stroke-width="2.5" stroke-linecap="round"/>
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <ellipse cx="50" cy="62" rx="26" ry="12" fill="#EDF2EC" stroke="#6E8774" stroke-width="2.5"/>
+            <path d="M50 26 c8 8 8 16 0 22 c-8 -6 -8 -14 0 -22 z" fill="#C98F8A" opacity=".55" stroke="#B27671" stroke-width="2"/>
+            <path d="M50 40 c10 4 14 12 8 20 c-9 2 -14 -8 -8 -20 z" fill="#9DB1A2" opacity=".45" stroke="#6E8774" stroke-width="2"/>
+            <path d="M50 40 c-10 4 -14 12 -8 20 c9 2 14 -8 8 -20 z" fill="#9DB1A2" opacity=".45" stroke="#6E8774" stroke-width="2"/>
           </svg>
         </div>
         <div class="card-body">
-          <span class="card-tag">Лендинг студии</span>
           <h3>Yoga Studio</h3>
-          <p>Спокойная страница студии йоги: расписание занятий, прайс и кнопка записи.</p>
-          <span class="card-link">Смотреть →</span>
+          <p>Спокойный лендинг студии йоги с расписанием и прайсом.</p>
+          <div class="card-case"><strong>Задача:</strong> перевести посетителя в запись на занятие. <strong>Сделано:</strong> расписание, прайс, кнопка записи.</div>
+          <span class="card-open">Открыть страницу →</span>
         </div>
       </a>
     </div>
@@ -254,15 +204,14 @@ footer .foot-orn{color:var(--gold);margin-bottom:10px}
 
 <section>
   <div class="wrap">
-    <div class="prices-shell">
-      <div class="prices-inner">
-        <div class="sec-head reveal">
-          <h2 class="sec-title">Цены — <em>фиксированные</em></h2>
-          <div class="orn-line">✿</div>
-          <p class="sec-sub">Цена называется до начала работы и не меняется по ходу дела.</p>
+    <div class="prices-bg">
+      <section id="prices" style="padding:56px 32px 64px">
+        <div class="sec-head">
+          <h2 class="sec-title">Цены — фиксированные, без «доплат по ходу»</h2>
+          <p class="sec-sub">Со скидкой 20% для первых трёх клиентов в этом месяце.</p>
         </div>
         <div class="cards">
-          <div class="price-card reveal">
+          <div class="price-card">
             <h3>Лендинг</h3>
             <div class="price"><s>5 000 ₽</s>от 4 000 ₽</div>
             <ul>
@@ -271,21 +220,20 @@ footer .foot-orn{color:var(--gold);margin-bottom:10px}
               <li>Сдача за 3 дня</li>
               <li>2 круга правок бесплатно</li>
             </ul>
-            <a class="btn btn-primary" href="https://t.me/meowonlyyy" target="_blank" rel="noopener">Обсудить</a>
+            <a class="btn btn-primary" href="https://t.me/meowonlyyy" target="_blank" rel="noopener">Занять место</a>
           </div>
-          <div class="price-card featured reveal">
-            <span class="ribbon">Чаще выбирают</span>
+          <div class="price-card">
             <h3>Сайт-визитка</h3>
             <div class="price"><s>9 000 ₽</s>от 7 200 ₽</div>
             <ul>
               <li>3–4 страницы</li>
               <li>Размещение на GitHub Pages</li>
-              <li>Базовое SEO: title и description</li>
+              <li>Базовое SEO: title, description</li>
               <li>Помощь с публикацией</li>
             </ul>
-            <a class="btn" href="https://t.me/meowonlyyy" target="_blank" rel="noopener">Обсудить</a>
+            <a class="btn btn-primary" href="https://t.me/meowonlyyy" target="_blank" rel="noopener">Занять место</a>
           </div>
-          <div class="price-card reveal">
+          <div class="price-card">
             <h3>Правки</h3>
             <div class="price"><s>1 500 ₽</s>от 1 200 ₽</div>
             <ul>
@@ -293,112 +241,81 @@ footer .foot-orn{color:var(--gold);margin-bottom:10px}
               <li>Добавить блок или страницу</li>
               <li>Срок от 1 дня</li>
             </ul>
-            <a class="btn btn-primary" href="https://t.me/meowonlyyy" target="_blank" rel="noopener">Обсудить</a>
+            <a class="btn btn-primary" href="https://t.me/meowonlyyy" target="_blank" rel="noopener">Занять место</a>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   </div>
 </section>
 
-<section id="reviews">
+<section id="trust" class="trust">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <h2 class="sec-title">Что говорят <em>клиенты</em></h2>
-      <div class="orn-line">✿</div>
+    <div class="sec-head">
+      <h2 class="sec-title">Почему мне можно доверять</h2>
+      <p class="sec-sub">Я начинающий разработчик — и не буду притворяться опытной. Зато вот что я гарантирую.</p>
     </div>
     <div class="cards">
-      <div class="review-card reveal">
-        <div class="stars">★★★★★</div>
-        <p>Страница студии йоги получилась именно такой, как я хотела — спокойной и светлой. Записаться стало проще, заявок больше.</p>
-        <div class="who">
-          <svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#EFE3DA"/><circle cx="22" cy="17" r="7" fill="#C98F8A"/><path d="M8 40c2-9 8-13 14-13s12 4 14 13" fill="#8FAE9B"/></svg>
-          <div><div class="n">Анна</div><div class="r">студия йоги</div></div>
-        </div>
-      </div>
-      <div class="review-card reveal">
-        <div class="stars">★★★★★</div>
-        <p>Сайт фотографа готов за два дня. Все блоки на месте, на телефоне открывается идеально, правки внесены за пару часов.</p>
-        <div class="who">
-          <svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#F6E4DD"/><circle cx="22" cy="17" r="7" fill="#A9645F"/><path d="M8 40c2-9 8-13 14-13s12 4 14 13" fill="#C9A96A"/></svg>
-          <div><div class="n">Мария</div><div class="r">фотограф</div></div>
-        </div>
-      </div>
-      <div class="review-card reveal">
-        <div class="stars">★★★★★</div>
-        <p>Понравилось, что цену назвали сразу и не меняли по ходу. Сдали в срок, файлы передали вместе с инструкцией.</p>
-        <div class="who">
-          <svg width="44" height="44" viewBox="0 0 44 44"><circle cx="22" cy="22" r="22" fill="#DCE6DC"/><circle cx="22" cy="17" r="7" fill="#8FAE9B"/><path d="M8 40c2-9 8-13 14-13s12 4 14 13" fill="#C98F8A"/></svg>
-          <div><div class="n">Дмитрий</div><div class="r">кофейня</div></div>
-        </div>
-      </div>
+      <div class="card"><div class="card-body">
+        <div class="trust-icon">🌷</div>
+        <h3>Работы говорят за меня</h3>
+        <p>Не читайте обещания — откройте страницы выше: кофейня, фотограф, студия йоги. Это живые сайты, а не скриншоты из учебника.</p>
+      </div></div>
+      <div class="card"><div class="card-body">
+        <div class="trust-icon">🤝</div>
+        <h3>Цена не меняется по ходу</h3>
+        <p>Называю точную сумму и срок до начала работы. «А вдруг доплатите» — исключено: всё фиксируется в переписке.</p>
+      </div></div>
+      <div class="card"><div class="card-body">
+        <div class="trust-icon">🛡️</div>
+        <h3>Возврат предоплаты</h3>
+        <p>Если результат после двух кругов правок не понравился — возвращаю предоплату. Мне невыгодно делать «лишь бы».</p>
+      </div></div>
+      <div class="card"><div class="card-body">
+        <div class="trust-icon">✨</div>
+        <h3>Первым клиентам — скидка 20%</h3>
+        <p>Сейчас набираю портфолио: первые 3 клиента получают скидку, а взамен прошу честный отзыв о работе со мной.</p>
+      </div></div>
     </div>
   </div>
 </section>
 
-<section>
+<section id="how">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <h2 class="sec-title">Как проходит <em>работа</em></h2>
-      <div class="orn-line">✿</div>
-    </div>
+    <div class="sec-head"><h2 class="sec-title">Как проходит работа</h2></div>
     <div class="steps">
-      <div class="step reveal"><div class="step-num">1</div><div><strong>Пишете в Telegram — два сообщения.</strong> Кто вы, что нужно, к какому сроку. Отвечаю за 15 минут.</div></div>
-      <div class="step reveal"><div class="step-num">2</div><div><strong>Получаете цену и срок — сразу.</strong> Цена фиксируется до начала работы и не меняется.</div></div>
-      <div class="step reveal"><div class="step-num">3</div><div><strong>Смотрите промежуточный результат.</strong> Показываю страницу ссылкой до сдачи — правки вносить проще.</div></div>
-      <div class="step reveal"><div class="step-num">4</div><div><strong>Принимаете работу.</strong> Отдаю файлы и инструкцию, помогаю опубликовать. Если что-то не понравилось — переделываю за свой счёт или возвращаю предоплату.</div></div>
+      <div class="step"><div class="step-num">1</div><div><strong>Пишете в Telegram — 2 сообщения.</strong> Кто вы, что нужно, к какому сроку. Отвечаю за 15 минут.</div></div>
+      <div class="step"><div class="step-num">2</div><div><strong>Получаете цену и срок — сразу.</strong> Цена фиксируется до начала работы и не меняется.</div></div>
+      <div class="step"><div class="step-num">3</div><div><strong>Смотрите промежуточный результат.</strong> Показываю страницу ссылкой до сдачи — правки вносить проще и дешевле.</div></div>
+      <div class="step"><div class="step-num">4</div><div><strong>Принимаете работу.</strong> Отдаю файлы и инструкцию, помогаю опубликовать. Если что-то не понравилось — переделываю за свой счёт или возвращаю предоплату.</div></div>
     </div>
   </div>
 </section>
 
 <section>
   <div class="wrap faq">
-    <div class="sec-head reveal">
-      <h2 class="sec-title">Частые <em>вопросы</em></h2>
-      <div class="orn-line">✿</div>
-    </div>
-    <details class="reveal"><summary>А если мне не понравится результат?</summary><p>В договорённость входит 2 круга правок бесплатно. Если и после них не подошло — возвращаю предоплату.</p></details>
-    <details class="reveal"><summary>Почему так дёшево? Это качественно?</summary><p>Цена ниже рынка, потому что я наращиваю портфолио, а не потому что делаю наспех. Посмотрите живые страницы выше — судите сами.</p></details>
-    <details class="reveal"><summary>У вас есть макет или нужно отрисовывать?</summary><p>Работаю и с готовым макетом в Figma, и «с листа»: вы описываете идею — я собираю структуру и вёрстку.</p></details>
-    <details class="reveal"><summary>Как оплачивать?</summary><p>Предоплата 50%, остаток — после приёмки. Перевод на карту или СБП.</p></details>
+    <div class="sec-head"><h2 class="sec-title">Частые вопросы</h2></div>
+    <details><summary>А если мне не понравится результат?</summary><p>В договорённость входит 2 круга правок бесплатно. Если и после них не подошло — возвращаю предоплату.</p></details>
+    <details><summary>Почему так дёшево? Это качественно?</summary><p>Цена ниже рынка, потому что я наращиваю портфолио, а не потому что «делаю тяп-ляп». Посмотрите живые страницы выше — судите сами.</p></details>
+    <details><summary>У вас есть макет или нужно отрисовывать?</summary><p>Работаю и с готовым макетом (Figma), и «с листа»: вы описываете идею — я собираю структуру и вёрстку.</p></details>
+    <details><summary>Как оплачивать?</summary><p>Предоплата 50%, остаток — после приёмки. Перевод на карту или СБП.</p></details>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="cta-shell reveal">
-      <div class="cta">
-        <h2>Нужен лендинг, <em>в который влюбятся?</em></h2>
-        <p>Напишите пару слов о проекте — пришлю смету в тот же день.</p>
-        <a class="btn btn-primary" href="https://t.me/meowonlyyy" target="_blank" rel="noopener">Написать в Telegram</a>
-        <p class="note">Без звонков — только переписка, как вам удобно.</p>
-      </div>
+    <div class="cta">
+      <h2>Осталось 2 места со скидкой в этом месяце</h2>
+      <p>Напишите пару слов о проекте — пришлю смету и пример в тот же день.</p>
+      <a class="btn btn-primary" href="https://t.me/meowonlyyy" target="_blank" rel="noopener">Написать в Telegram</a>
+      <p class="note">Без звонков и созвонов — только переписка, как вам удобно.</p>
     </div>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">
-    <div class="foot-orn">✿</div>
-    © 2026 Кристина · Вёрстка на HTML/CSS · Санкт-Петербург
-  </div>
+  <div class="wrap">© 2026 Кристина · Вёрстка на HTML/CSS · Санкт-Петербург</div>
 </footer>
-
-<script>
-(function(){
-  var items = document.querySelectorAll('.reveal');
-  if (!('IntersectionObserver' in window)) {
-    items.forEach(function(el){ el.classList.add('show'); });
-    return;
-  }
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
-    });
-  }, {threshold: 0.12});
-  items.forEach(function(el){ io.observe(el); });
-})();
-</script>
 
 </body>
 </html>
