@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Кристина — вёрстка лендингов за 3 дня | Санкт-Петербург</title>
-<meta name="description" content="Сверстаю лендинг за 3 дня: адаптив, анимация, 2 круга правок бесплатно. Первым 3 клиентам — скидка 20%. Живые примеры работ внутри.">
+<meta name="description" content="Сверстаю лендинг за 3 дня: адаптив, анимация, 2 круга правок бесплатно. Первым 3 клиентам — скидка 20%. Живые демо-проекты внутри.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --cream:#FBF7F2; --sand:#F3EAE1; --blush:#F5E3DC; --rose:#C98F8A; --rose-deep:#B27671;
-  --ink:#4A4148; --ink-soft:#8A7F86; --white:#FFFFFF; --leaf:#9DB1A2; --leaf-deep:#6E8774;
+  --ink:#4A4148; --ink-soft:#8A7F86; --white:#FFFFFF; --leaf:#9DB1A2;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -19,76 +19,92 @@ body{font-family:'PT Sans',Arial,sans-serif;font-size:17px;line-height:1.7;color
 .wrap{max-width:1040px;margin:0 auto;padding:0 24px}
 h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif}
 
+/* ---------- offer bar ---------- */
+.offer-bar{background:var(--rose-deep);color:#fff;text-align:center;padding:10px 16px;font-size:14.5px}
+.offer-bar strong{font-weight:700}
+
+/* ---------- nav ---------- */
 nav{position:sticky;top:0;z-index:10;background:rgba(251,247,242,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,143,138,.18)}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;padding:14px 24px}
 nav .logo{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:var(--rose-deep);text-decoration:none}
 nav a.link{color:var(--ink);text-decoration:none;margin-left:26px;font-size:15px}
-nav a.link:hover{opacity:.7}
+nav a.link:hover{color:var(--rose-deep)}
 
-.offer-bar{background:var(--rose-deep);color:#fff;text-align:center;padding:10px 16px;font-size:14.5px}
-
-.hero{position:relative;padding:88px 0 72px;overflow:hidden;text-align:center}
+/* ---------- hero ---------- */
+.hero{position:relative;padding:88px 0 80px;overflow:hidden;text-align:center}
 .hero::before{content:'';position:absolute;inset:0;background:
   radial-gradient(600px 300px at 18% 18%, rgba(201,143,138,.20), transparent 70%),
   radial-gradient(700px 350px at 85% 72%, rgba(157,177,162,.18), transparent 70%)}
 .hero .wrap{position:relative}
-.eyebrow{display:inline-block;font-size:13px;letter-spacing:2.5px;text-transform:uppercase;color:var(--rose-deep);border:1px solid rgba(201,143,138,.45);border-radius:999px;padding:7px 18px;margin-bottom:22px}
+.eyebrow{display:inline-block;font-size:13px;letter-spacing:2.5px;text-transform:uppercase;color:var(--rose-deep);border:1px solid rgba(201,143,138,.4);border-radius:999px;padding:7px 18px;margin-bottom:22px}
 .hero h1{font-size:clamp(36px,5.6vw,58px);font-weight:600;line-height:1.15;margin-bottom:16px}
 .hero h1 em{font-style:italic;color:var(--rose-deep)}
 .hero p{font-size:clamp(17px,2.2vw,20px);color:var(--ink-soft);max-width:560px;margin:0 auto 30px}
-.hero .small{font-size:14px;margin-bottom:34px;color:var(--ink-soft)}
+.hero .small{font-size:14px;margin-bottom:34px}
 .btn{display:inline-block;padding:15px 36px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;transition:transform .2s,box-shadow .2s}
 .btn-primary{background:var(--rose);color:#fff;box-shadow:0 8px 22px rgba(201,143,138,.35)}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(201,143,138,.45)}
 .btn-outline{color:var(--rose-deep);border:1px solid rgba(201,143,138,.5);margin-left:12px}
-.btn-outline:hover{transform:translateY(-2px)}
-.trust-row{display:flex;justify-content:center;gap:34px;flex-wrap:wrap;margin-top:40px;font-size:15px}
-.trust-row b{display:block;font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--rose-deep);line-height:1}
+.btn-outline:hover{transform:translateY(-2px);background:rgba(201,143,138,.08)}
+.trust-row{display:flex;justify-content:center;gap:38px;flex-wrap:wrap;margin-top:40px;font-size:15px}
+.trust-row b{display:block;font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--rose-deep);line-height:1.1}
+.divider-orn{margin:26px auto 0;opacity:.7}
 
+/* ---------- sections ---------- */
 section{padding:76px 0}
 .sec-head{text-align:center;margin-bottom:44px}
 .sec-title{font-size:clamp(30px,4.5vw,40px);font-weight:600}
 .sec-sub{color:var(--ink-soft);margin-top:8px}
-.ornament{color:var(--rose);font-size:18px;letter-spacing:8px;margin-top:14px;opacity:.7}
 
+/* ---------- works ---------- */
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:26px}
 .card{background:var(--white);border-radius:24px;overflow:hidden;text-decoration:none;color:inherit;display:block;box-shadow:0 6px 24px rgba(74,65,72,.07);transition:transform .25s,box-shadow .25s}
 .card:hover{transform:translateY(-5px);box-shadow:0 16px 36px rgba(74,65,72,.12)}
-.card-preview{height:170px;display:flex;align-items:center;justify-content:center}
-.card-preview svg{width:120px;height:120px}
-.pv-coffee{background:linear-gradient(135deg,#EAD9C8,#F6EEE3)}
-.pv-photo{background:linear-gradient(135deg,#E8D5D0,#F4E7E4)}
-.pv-yoga{background:linear-gradient(135deg,#D9E2DA,#EDF2EC)}
+.card-preview{height:180px}
+.card-preview svg{width:100%;height:100%;display:block}
 .card-body{padding:20px 24px 24px}
 .card-body h3{font-size:23px;font-weight:600;margin-bottom:6px}
 .card-body p{font-size:15px;color:var(--ink-soft)}
-.card-case{margin-top:12px;padding-top:12px;border-top:1px dashed rgba(74,65,72,.16);font-size:14.5px}
-.card-case strong{color:var(--leaf-deep)}
-.card-open{display:inline-block;margin-top:12px;font-size:14px;font-weight:700;color:var(--rose-deep)}
+.card-tag{display:inline-block;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--rose-deep);margin-bottom:8px}
+.card-case{margin-top:12px;font-size:14.5px;color:var(--ink)}
+.card-case strong{color:var(--rose-deep)}
 
+/* ---------- prices ---------- */
 .prices-bg{background:var(--sand);border-radius:40px}
 .price-card{background:var(--white);border-radius:24px;padding:30px 28px;display:flex;flex-direction:column;gap:12px;box-shadow:0 6px 24px rgba(74,65,72,.06)}
+.price-card.featured{background:linear-gradient(160deg,#C98F8A,#B27671);color:#fff;box-shadow:0 14px 34px rgba(178,118,113,.35)}
 .price-card h3{font-size:24px;font-weight:600}
 .price{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:700;line-height:1}
 .price s{font-size:20px;color:var(--ink-soft);font-weight:400;margin-right:8px}
+.price-card.featured .price s{color:rgba(255,255,255,.75)}
 .price-card ul{list-style:none;font-size:15px}
 .price-card li{padding:5px 0;border-bottom:1px dashed rgba(74,65,72,.14)}
-.price-card li::before{content:'✓  ';color:var(--leaf-deep);font-weight:700}
+.price-card.featured li{border-color:rgba(255,255,255,.25)}
+.price-card li::before{content:'\2713\00A0\00A0';color:var(--leaf);font-weight:700}
+.price-card.featured li::before{color:#F8E3DF}
 .price-card .btn{margin-top:auto;text-align:center}
+.price-card.featured .btn{background:#fff;color:var(--rose-deep);box-shadow:none}
+.ribbon{display:inline-block;background:rgba(255,255,255,.22);border-radius:999px;font-size:12px;letter-spacing:1.5px;text-transform:uppercase;padding:5px 12px;margin-bottom:6px}
 
-.trust .card{cursor:default}
-.trust .card:hover{transform:none}
-.trust-icon{width:46px;height:46px;border-radius:50%;background:rgba(157,177,162,.25);display:flex;align-items:center;justify-content:center;margin-bottom:12px;font-size:20px}
-.trust .card-body h3{font-size:21px}
+/* ---------- trust ---------- */
+.trust-card h3{font-size:21px;margin-bottom:6px}
+.trust-card p{font-size:15px;color:var(--ink-soft)}
+.trust-icon{width:46px;height:46px;border-radius:14px;background:var(--blush);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.trust-icon svg{width:24px;height:24px}
 
-.steps .step{display:flex;gap:20px;align-items:flex-start;background:var(--white);border-radius:20px;padding:20px 26px;box-shadow:0 6px 20px rgba(74,65,72,.06);margin-bottom:14px}
+/* ---------- steps ---------- */
+.step{display:flex;gap:20px;align-items:flex-start;background:var(--white);border-radius:20px;padding:20px 26px;box-shadow:0 6px 20px rgba(74,65,72,.06);margin-bottom:14px}
 .step-num{font-family:'Cormorant Garamond',serif;font-size:40px;font-weight:700;color:var(--rose);line-height:1;min-width:44px}
 .step strong{color:var(--rose-deep)}
 
+/* ---------- faq ---------- */
 .faq details{background:var(--white);border-radius:18px;padding:18px 24px;margin-bottom:12px;box-shadow:0 4px 14px rgba(74,65,72,.05)}
-.faq summary{font-weight:700;cursor:pointer}
+.faq summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq summary::after{content:'+';font-size:24px;color:var(--rose);transition:transform .25s;line-height:1}
+.faq details[open] summary::after{transform:rotate(45deg)}
 .faq p{margin-top:10px;color:var(--ink-soft);font-size:15.5px}
 
+/* ---------- cta ---------- */
 .cta{background:linear-gradient(135deg,#F5E3DC,#EAD9D2);border-radius:40px;text-align:center;padding:64px 24px}
 .cta h2{font-size:clamp(28px,4vw,38px);font-weight:600;margin-bottom:10px}
 .cta p{color:var(--ink-soft);margin-bottom:26px}
@@ -96,19 +112,23 @@ section{padding:76px 0}
 
 footer{padding:34px 0;text-align:center;font-size:14px;color:var(--ink-soft)}
 
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.card,.btn{transition:none}}
+
 @media(max-width:720px){
   nav a.link{margin-left:14px;font-size:13px}
   .btn-outline{margin-left:0;margin-top:12px;display:block}
   section{padding:52px 0}
   .trust-row{gap:20px}
-  .prices-bg{border-radius:24px}
+  .prices-bg section{padding:44px 20px 52px}
 }
-@media(prefers-reduced-motion:reduce){.card,.btn{transition:none}}
 </style>
 </head>
 <body>
 
-<div class="offer-bar">🌸 <strong>Первым 3 клиентам в декабре — скидка 20%</strong> на любой лендинг. Осталось 2 места.</div>
+<div class="offer-bar">🌸 <strong>Первым 3 клиентам в декабре — скидка 20%</strong> на любой лендинг</div>
 
 <nav>
   <div class="wrap">
@@ -116,8 +136,7 @@ footer{padding:34px 0;text-align:center;font-size:14px;color:var(--ink-soft)}
     <div>
       <a class="link" href="#works">Работы</a>
       <a class="link" href="#prices">Цены</a>
-      <a class="link" href="#trust">Почему я</a>
-      <a class="link" href="#how">Процесс</a>
+      <a class="link" href="#trust">Доверие</a>
     </div>
   </div>
 </nav>
@@ -129,73 +148,97 @@ footer{padding:34px 0;text-align:center;font-size:14px;color:var(--ink-soft)}
     <p>Верстаю страницы, на которые хочется нажать «заказать»: чистый код, адаптив под телефон, анимация без лагов.</p>
     <p class="small">Правки бесплатно · Предоплата 50% · Начинаю в день обращения</p>
     <a class="btn btn-primary" href="https://t.me/meowonlyyy" target="_blank" rel="noopener">Написать в Telegram</a>
+    <a class="btn btn-outline" href="#works">Смотреть работы</a>
     <div class="trust-row">
-      <div><b>3</b> демо-проекта</div>
-      <div><b>3 дня</b> средний срок сдачи</div>
+      <div><b>3</b> демо-проекта в портфолио</div>
+      <div><b>3 дня</b> срок сдачи лендинга</div>
       <div><b>2</b> круга правок бесплатно</div>
-      <div><b>15 мин</b> время ответа</div>
     </div>
+    <svg class="divider-orn" width="180" height="26" viewBox="0 0 180 26" fill="none" aria-hidden="true">
+      <path d="M4 13h48" stroke="#C98F8A" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="90" cy="13" r="4" stroke="#B27671" stroke-width="1.5"/>
+      <circle cx="90" cy="13" r="1.4" fill="#B27671"/>
+      <path d="M128 13h48" stroke="#C98F8A" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M74 13c4-6 8-6 12 0-4 6-8 6-12 0Z" stroke="#9DB1A2" stroke-width="1.3"/>
+      <path d="M106 13c-4-6-8-6-12 0 4 6 8 6 12 0Z" stroke="#9DB1A2" stroke-width="1.3"/>
+    </svg>
   </div>
 </header>
 
 <section id="works">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <h2 class="sec-title">Демо-проекты — живые страницы</h2>
-      <p class="sec-sub">Я придумала три кейса и сверстала их сама: так показываю уровень вёрстки и вкус. Кликните по карточке — страница откроется целиком.</p>
-      <div class="ornament">✿ ✿ ✿</div>
+      <p class="sec-sub">Я сама придумала три кейса и сверстала их: это честная витрина моих навыков. Кликните по карточке — страница откроется целиком.</p>
     </div>
     <div class="cards">
-      <a class="card" href="coffee-house.html">
-        <div class="card-preview pv-coffee">
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <ellipse cx="50" cy="30" rx="3" ry="9" fill="none" stroke="#B27671" stroke-width="2.5" opacity=".55"/>
-            <ellipse cx="62" cy="26" rx="3" ry="7" fill="none" stroke="#B27671" stroke-width="2.5" opacity=".35"/>
-            <path d="M26 48 h40 v22 a10 10 0 0 1 -10 10 h-20 a10 10 0 0 1 -10 -10 z" fill="#FFF6EF" stroke="#B27671" stroke-width="2.5"/>
-            <path d="M66 50 h6 a7 7 0 0 1 0 14 h-6" fill="none" stroke="#B27671" stroke-width="2.5"/>
-            <ellipse cx="46" cy="48" rx="20" ry="4.5" fill="#EAD9C8" stroke="#B27671" stroke-width="2.5"/>
-            <ellipse cx="46" cy="48" rx="14" ry="3" fill="#C98F8A" opacity=".5"/>
-            <path d="M30 88 h32" stroke="#B27671" stroke-width="2.5" stroke-linecap="round"/>
+      <a class="card reveal" href="coffee-house.html">
+        <div class="card-preview">
+          <svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Иллюстрация: чашка кофе">
+            <defs><linearGradient id="g-coffee" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#EAD9C8"/><stop offset="1" stop-color="#F6EEE3"/></linearGradient></defs>
+            <rect width="300" height="180" fill="url(#g-coffee)"/>
+            <g stroke="#B27671" stroke-width="3" fill="none" stroke-linecap="round">
+              <path d="M132 62c-4 8 4 12 0 20"/><path d="M150 58c-4 8 4 12 0 20"/><path d="M168 62c-4 8 4 12 0 20"/>
+            </g>
+            <path d="M112 92h76v34c0 16-13 26-30 26h-16c-17 0-30-10-30-26Z" fill="#B27671"/>
+            <path d="M188 98h12a14 14 0 0 1 0 28h-12" fill="none" stroke="#B27671" stroke-width="3"/>
+            <rect x="104" y="86" width="92" height="12" rx="6" fill="#C98F8A"/>
+            <circle cx="228" cy="46" r="14" fill="rgba(157,177,162,.45)"/>
+            <circle cx="60" cy="140" r="18" fill="rgba(201,143,138,.25)"/>
           </svg>
         </div>
         <div class="card-body">
+          <span class="card-tag">Концепт-проект</span>
           <h3>Coffee House</h3>
-          <p>Тёплый лендинг кофейни с меню и атмосферным первым экраном.</p>
-          <div class="card-case"><strong>Задача:</strong> страница, которая ведёт на заказ кофе. <strong>Сделано:</strong> hero-блок, меню, адаптив под телефон.</div>
-          <span class="card-open">Открыть страницу →</span>
+          <p>Придумала вымышленную кофейню и сверстала для неё лендинг: тёплый hero-блок, меню, адаптив под телефон.</p>
+          <div class="card-case"><strong>Что показывает:</strong> работу с большими заголовками, сеткой меню и адаптивной вёрсткой.</div>
         </div>
       </a>
-      <a class="card" href="photographer.html">
-        <div class="card-preview pv-photo">
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <rect x="18" y="34" width="64" height="42" rx="8" fill="#FFF6EF" stroke="#B27671" stroke-width="2.5"/>
-            <path d="M36 34 l6 -10 h16 l6 10" fill="#FFF6EF" stroke="#B27671" stroke-width="2.5" stroke-linejoin="round"/>
-            <circle cx="50" cy="55" r="13" fill="#F4E7E4" stroke="#B27671" stroke-width="2.5"/>
-            <circle cx="50" cy="55" r="6" fill="#C98F8A" opacity=".55"/>
-            <circle cx="72" cy="44" r="3" fill="#9DB1A2"/>
+      <a class="card reveal" href="photographer.html">
+        <div class="card-preview">
+          <svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Иллюстрация: фотоаппарат">
+            <defs><linearGradient id="g-photo" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#E8D5D0"/><stop offset="1" stop-color="#F4E7E4"/></linearGradient></defs>
+            <rect width="300" height="180" fill="url(#g-photo)"/>
+            <rect x="92" y="62" width="116" height="78" rx="14" fill="#B27671"/>
+            <rect x="126" y="50" width="48" height="18" rx="6" fill="#C98F8A"/>
+            <circle cx="150" cy="101" r="26" fill="#F6EEE3"/>
+            <circle cx="150" cy="101" r="16" fill="#9DB1A2" opacity=".8"/>
+            <circle cx="150" cy="101" r="7" fill="#F6EEE3"/>
+            <circle cx="196" cy="76" r="4" fill="#F6EEE3"/>
+            <circle cx="58" cy="52" r="12" fill="rgba(201,143,138,.3)"/>
+            <circle cx="244" cy="142" r="16" fill="rgba(157,177,162,.35)"/>
           </svg>
         </div>
         <div class="card-body">
+          <span class="card-tag">Концепт-проект</span>
           <h3>Мари Тарасова</h3>
-          <p>Портфолио фотографа из Санкт-Петербурга с полноэкранным hero и сеткой работ.</p>
-          <div class="card-case"><strong>Задача:</strong> показать работы и привести на запись. <strong>Сделано:</strong> hero на весь экран, галерея, кнопка записи.</div>
-          <span class="card-open">Открыть страницу →</span>
+          <p>Собрала страницу для вымышленного фотографа: полноэкранный hero, сетка работ, блок записи.</p>
+          <div class="card-case"><strong>Что показывает:</strong> портфолио-структуру, крупную типографику и плавную анимацию.</div>
         </div>
       </a>
-      <a class="card" href="yoga-studio.html">
-        <div class="card-preview pv-yoga">
-          <svg viewBox="0 0 100 100" aria-hidden="true">
-            <ellipse cx="50" cy="62" rx="26" ry="12" fill="#EDF2EC" stroke="#6E8774" stroke-width="2.5"/>
-            <path d="M50 26 c8 8 8 16 0 22 c-8 -6 -8 -14 0 -22 z" fill="#C98F8A" opacity=".55" stroke="#B27671" stroke-width="2"/>
-            <path d="M50 40 c10 4 14 12 8 20 c-9 2 -14 -8 -8 -20 z" fill="#9DB1A2" opacity=".45" stroke="#6E8774" stroke-width="2"/>
-            <path d="M50 40 c-10 4 -14 12 -8 20 c9 2 14 -8 8 -20 z" fill="#9DB1A2" opacity=".45" stroke="#6E8774" stroke-width="2"/>
+      <a class="card reveal" href="yoga-studio.html">
+        <div class="card-preview">
+          <svg viewBox="0 0 300 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Иллюстрация: лотос">
+            <defs><linearGradient id="g-yoga" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#D9E2DA"/><stop offset="1" stop-color="#EDF2EC"/></linearGradient></defs>
+            <rect width="300" height="180" fill="url(#g-yoga)"/>
+            <g fill="#B27671" opacity=".9">
+              <path d="M150 52c-14 18-14 44 0 62 14-18 14-44 0-62Z"/>
+              <path d="M150 114c-20-6-34-24-32-46 20 4 34 22 32 46Z" fill="#C98F8A"/>
+              <path d="M150 114c20-6 34-24 32-46-20 4-34 22-32 46Z" fill="#C98F8A"/>
+            </g>
+            <path d="M104 128c14 10 26 12 46 12s32-2 46-12" fill="none" stroke="#9DB1A2" stroke-width="3" stroke-linecap="round"/>
+            <circle cx="66" cy="60" r="14" fill="rgba(201,143,138,.3)"/>
+            <circle cx="240" cy="132" r="18" fill="rgba(157,177,162,.35)"/>
           </svg>
         </div>
         <div class="card-body">
+          <span class="card-tag">Концепт-проект</span>
           <h3>Yoga Studio</h3>
-          <p>Спокойный лендинг студии йоги с расписанием и прайсом.</p>
-          <div class="card-case"><strong>Задача:</strong> перевести посетителя в запись на занятие. <strong>Сделано:</strong> расписание, прайс, кнопка записи.</div>
-          <span class="card-open">Открыть страницу →</span>
+          <p>Продумала вымышленную студию и оформила её страницу: расписание, прайс, кнопка записи.</p>
+          <div class="card-case"><strong>Что показывает:</strong> спокойную подачу контента и работу с расписанием и ценами.</div>
         </div>
       </a>
     </div>
@@ -204,7 +247,7 @@ footer{padding:34px 0;text-align:center;font-size:14px;color:var(--ink-soft)}
 
 <section>
   <div class="wrap">
-    <div class="prices-bg">
+    <div class="prices-bg reveal">
       <section id="prices" style="padding:56px 32px 64px">
         <div class="sec-head">
           <h2 class="sec-title">Цены — фиксированные, без «доплат по ходу»</h2>
@@ -220,9 +263,10 @@ footer{padding:34px 0;text-align:center;font-size:14px;color:var(--ink-soft)}
               <li>Сдача за 3 дня</li>
               <li>2 круга правок бесплатно</li>
             </ul>
-            <a class="btn btn-primary" href="https://t.me/meowonlyyy" target="_blank" rel="noopener">Занять место</a>
+            <a class="btn btn-primary" href="https://t.me/meowonlyyy" target="_blank" rel="noopener">Обсудить</a>
           </div>
-          <div class="price-card">
+          <div class="price-card featured">
+            <span class="ribbon">Чаще выбирают</span>
             <h3>Сайт-визитка</h3>
             <div class="price"><s>9 000 ₽</s>от 7 200 ₽</div>
             <ul>
@@ -231,7 +275,7 @@ footer{padding:34px 0;text-align:center;font-size:14px;color:var(--ink-soft)}
               <li>Базовое SEO: title, description</li>
               <li>Помощь с публикацией</li>
             </ul>
-            <a class="btn btn-primary" href="https://t.me/meowonlyyy" target="_blank" rel="noopener">Занять место</a>
+            <a class="btn" href="https://t.me/meowonlyyy" target="_blank" rel="noopener">Обсудить</a>
           </div>
           <div class="price-card">
             <h3>Правки</h3>
@@ -241,7 +285,7 @@ footer{padding:34px 0;text-align:center;font-size:14px;color:var(--ink-soft)}
               <li>Добавить блок или страницу</li>
               <li>Срок от 1 дня</li>
             </ul>
-            <a class="btn btn-primary" href="https://t.me/meowonlyyy" target="_blank" rel="noopener">Занять место</a>
+            <a class="btn btn-primary" href="https://t.me/meowonlyyy" target="_blank" rel="noopener">Обсудить</a>
           </div>
         </div>
       </section>
@@ -249,30 +293,30 @@ footer{padding:34px 0;text-align:center;font-size:14px;color:var(--ink-soft)}
   </div>
 </section>
 
-<section id="trust" class="trust">
+<section id="trust">
   <div class="wrap">
-    <div class="sec-head">
+    <div class="sec-head reveal">
       <h2 class="sec-title">Почему мне можно доверять</h2>
       <p class="sec-sub">Я начинающий разработчик — и не буду притворяться опытной. Зато вот что я гарантирую.</p>
     </div>
     <div class="cards">
-      <div class="card"><div class="card-body">
-        <div class="trust-icon">🌷</div>
+      <div class="card trust-card reveal"><div class="card-body">
+        <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#B27671" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5Z"/><path d="M5 10.5V16c0 1.7 3.1 3 7 3s7-1.3 7-3v-5.5"/></svg></div>
         <h3>Работы говорят за меня</h3>
         <p>Не читайте обещания — откройте страницы выше: кофейня, фотограф, студия йоги. Это живые сайты, а не скриншоты из учебника.</p>
       </div></div>
-      <div class="card"><div class="card-body">
-        <div class="trust-icon">🤝</div>
+      <div class="card trust-card reveal"><div class="card-body">
+        <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#B27671" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12l2 2 4-5"/><path d="M12 3l7 3v5c0 4.5-3 8.2-7 9.5-4-1.3-7-5-7-9.5V6l7-3Z"/></svg></div>
         <h3>Цена не меняется по ходу</h3>
         <p>Называю точную сумму и срок до начала работы. «А вдруг доплатите» — исключено: всё фиксируется в переписке.</p>
       </div></div>
-      <div class="card"><div class="card-body">
-        <div class="trust-icon">🛡️</div>
+      <div class="card trust-card reveal"><div class="card-body">
+        <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#B27671" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 3"/></svg></div>
         <h3>Возврат предоплаты</h3>
         <p>Если результат после двух кругов правок не понравился — возвращаю предоплату. Мне невыгодно делать «лишь бы».</p>
       </div></div>
-      <div class="card"><div class="card-body">
-        <div class="trust-icon">✨</div>
+      <div class="card trust-card reveal"><div class="card-body">
+        <div class="trust-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#B27671" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 16.4 6.7 19.1l1-5.8L3.5 9.2l5.9-.9L12 3Z"/></svg></div>
         <h3>Первым клиентам — скидка 20%</h3>
         <p>Сейчас набираю портфолио: первые 3 клиента получают скидку, а взамен прошу честный отзыв о работе со мной.</p>
       </div></div>
@@ -282,9 +326,9 @@ footer{padding:34px 0;text-align:center;font-size:14px;color:var(--ink-soft)}
 
 <section id="how">
   <div class="wrap">
-    <div class="sec-head"><h2 class="sec-title">Как проходит работа</h2></div>
-    <div class="steps">
-      <div class="step"><div class="step-num">1</div><div><strong>Пишете в Telegram — 2 сообщения.</strong> Кто вы, что нужно, к какому сроку. Отвечаю за 15 минут.</div></div>
+    <div class="sec-head reveal"><h2 class="sec-title">Как проходит работа</h2></div>
+    <div class="steps reveal">
+      <div class="step"><div class="step-num">1</div><div><strong>Пишете в Telegram — 2 сообщения.</strong> Кто вы, что нужно, к какому сроку. Отвечаю в течение дня.</div></div>
       <div class="step"><div class="step-num">2</div><div><strong>Получаете цену и срок — сразу.</strong> Цена фиксируется до начала работы и не меняется.</div></div>
       <div class="step"><div class="step-num">3</div><div><strong>Смотрите промежуточный результат.</strong> Показываю страницу ссылкой до сдачи — правки вносить проще и дешевле.</div></div>
       <div class="step"><div class="step-num">4</div><div><strong>Принимаете работу.</strong> Отдаю файлы и инструкцию, помогаю опубликовать. Если что-то не понравилось — переделываю за свой счёт или возвращаю предоплату.</div></div>
@@ -293,10 +337,10 @@ footer{padding:34px 0;text-align:center;font-size:14px;color:var(--ink-soft)}
 </section>
 
 <section>
-  <div class="wrap faq">
+  <div class="wrap faq reveal">
     <div class="sec-head"><h2 class="sec-title">Частые вопросы</h2></div>
     <details><summary>А если мне не понравится результат?</summary><p>В договорённость входит 2 круга правок бесплатно. Если и после них не подошло — возвращаю предоплату.</p></details>
-    <details><summary>Почему так дёшево? Это качественно?</summary><p>Цена ниже рынка, потому что я наращиваю портфолио, а не потому что «делаю тяп-ляп». Посмотрите живые страницы выше — судите сами.</p></details>
+    <details><summary>Почему так дёшево? Это качественно?</summary><p>Цена ниже рынка, потому что я наращиваю портфолио, а не потому что «делаю тяп-ляп». Откройте живые страницы выше — судите сами.</p></details>
     <details><summary>У вас есть макет или нужно отрисовывать?</summary><p>Работаю и с готовым макетом (Figma), и «с листа»: вы описываете идею — я собираю структуру и вёрстку.</p></details>
     <details><summary>Как оплачивать?</summary><p>Предоплата 50%, остаток — после приёмки. Перевод на карту или СБП.</p></details>
   </div>
@@ -304,11 +348,11 @@ footer{padding:34px 0;text-align:center;font-size:14px;color:var(--ink-soft)}
 
 <section>
   <div class="wrap">
-    <div class="cta">
+    <div class="cta reveal">
       <h2>Осталось 2 места со скидкой в этом месяце</h2>
       <p>Напишите пару слов о проекте — пришлю смету и пример в тот же день.</p>
       <a class="btn btn-primary" href="https://t.me/meowonlyyy" target="_blank" rel="noopener">Написать в Telegram</a>
-      <p class="note">Без звонков и созвонов — только переписка, как вам удобно.</p>
+      <p class="note">Без звонков и видеосвязи — только переписка, как вам удобно.</p>
     </div>
   </div>
 </section>
@@ -316,6 +360,21 @@ footer{padding:34px 0;text-align:center;font-size:14px;color:var(--ink-soft)}
 <footer>
   <div class="wrap">© 2026 Кристина · Вёрстка на HTML/CSS · Санкт-Петербург</div>
 </footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('visible'); });
+    return;
+  }
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, {threshold: .12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+});
+</script>
 
 </body>
 </html>
