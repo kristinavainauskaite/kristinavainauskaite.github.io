@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>С Новым годом, Александр Анатольевич!</title>
+<style>
+  :root {
+    --night-1: #0E1B3A;
+    --night-2: #1B2A4A;
+    --gold: #E8C468;
+    --gold-soft: #F5DFA6;
+    --red: #C0392B;
+    --snow: #F6F9FC;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--snow);
+    background: linear-gradient(180deg, var(--night-1) 0%, var(--night-2) 60%, #24365C 100%);
+    overflow-x: hidden;
+  }
+
+  /* ===== Звёзды ===== */
+  .sky {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .star {
+    position: absolute;
+    border-radius: 50%;
+    background: #FFF7DC;
+    animation: twinkle 3s ease-in-out infinite alternate;
+  }
+  .star:nth-child(3n)   { animation-duration: 4.2s; }
+  .star:nth-child(4n)   { animation-duration: 2.4s; }
+  @keyframes twinkle {
+    from { opacity: .25; }
+    to   { opacity: 1; }
+  }
+
+  /* ===== Снег ===== */
+  .snow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 3;
+  }
+  .flake {
+    position: absolute;
+    top: -5vh;
+    color: #FFFFFF;
+    opacity: .8;
+    animation-name: fall;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+  @keyframes fall {
+    to { transform: translateY(110vh) translateX(6vw) rotate(160deg); }
+  }
+
+  /* ===== Открытка ===== */
+  .card-wrap {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 48px 20px 0;
+  }
+  .card {
+    max-width: 760px;
+    width: 100%;
+    text-align: center;
+    padding: 8px 8px 0;
+  }
+
+  .toy {
+    width: min(120px, 24vw);
+    margin: 0 auto 6px;
+    filter: drop-shadow(0 6px 14px rgba(0,0,0,.35));
+  }
+
+  .prelabel {
+    font-family: "PT Sans", Arial, sans-serif;
+    letter-spacing: .28em;
+    text-transform: uppercase;
+    font-size: 13px;
+    color: var(--gold-soft);
+    margin: 10px 0 14px;
+  }
+
+  h1 {
+    font-size: clamp(34px, 7vw, 60px);
+    line-height: 1.15;
+    margin: 0 0 6px;
+    color: #FFFFFF;
+    text-shadow: 0 4px 24px rgba(14, 27, 58, .8);
+  }
+  h1 .year { color: var(--gold); }
+
+  .name {
+    font-size: clamp(24px, 4.6vw, 40px);
+    color: var(--gold);
+    margin: 4px 0 22px;
+    font-style: italic;
+  }
+
+  .wishes {
+    max-width: 560px;
+    margin: 0 auto 26px;
+    font-size: clamp(17px, 2.4vw, 20px);
+    line-height: 1.7;
+    color: #EAF0F8;
+  }
+  .wishes p { margin: 0 0 10px; }
+  .wishes strong { color: var(--gold-soft); font-weight: normal; }
+
+  .from {
+    font-family: "PT Sans", Arial, sans-serif;
+    font-size: 14px;
+    color: #B9C6DD;
+    margin-bottom: 8px;
+  }
+
+  /* ===== Нижняя сцена ===== */
+  .scene {
+    display: block;
+    width: 100%;
+    max-width: 980px;
+    margin-top: auto;
+  }
+
+  /* ===== Подсказка внизу ===== */
+  .hint {
+    position: relative;
+    z-index: 4;
+    text-align: center;
+    font-family: "PT Sans", Arial, sans-serif;
+    font-size: 13px;
+    color: #9FB0CC;
+    padding: 12px 0 18px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .star, .flake { animation: none; opacity: .7; }
+  }
+</style>
+</head>
+<body>
+
+<div class="sky" id="sky"></div>
+<div class="snow" id="snow"></div>
+
+<div class="card-wrap">
+  <div class="card">
+    <!-- Ёлочная игрушка -->
+    <svg class="toy" viewBox="0 0 120 150" role="img" aria-label="Ёлочная игрушка">
+      <line x1="60" y1="0" x2="60" y2="22" stroke="#8A6B2F" stroke-width="4"/>
+      <rect x="48" y="20" width="24" height="14" rx="4" fill="#E8C468"/>
+      <circle cx="60" cy="86" r="52" fill="#C0392B"/>
+      <circle cx="60" cy="86" r="52" fill="none" stroke="#9A2B1F" stroke-width="3"/>
+      <path d="M24 70 C40 58 80 58 96 70" fill="none" stroke="#E8C468" stroke-width="5" stroke-linecap="round"/>
+      <path d="M24 102 C40 114 80 114 96 102" fill="none" stroke="#E8C468" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="60" cy="86" r="14" fill="#F5DFA6"/>
+      <circle cx="42" cy="64" r="6" fill="#F5DFA6" opacity=".7"/>
+      <circle cx="80" cy="112" r="5" fill="#F5DFA6" opacity=".7"/>
+    </svg>
+
+    <p class="prelabel">Поздравляю с праздником</p>
+
+    <h1>С Новым <span class="year">2027</span> годом!</h1>
+
+    <p class="name">Александр Анатольевич</p>
+
+    <div class="wishes">
+      <p>Пусть новый год принесёт <strong>здоровье и спокойствие</strong> в доме,
+      <strong>удачу</strong> во всех начинаниях и людей рядом, с которыми тепло.</p>
+      <p>А если что-то и задумано на этот год — пусть всё сложится легко,
+      без лишних препятствий и с запасом сил на самое важное.</p>
+    </div>
+
+    <p class="from">С искренним уважением и наилучшими пожеланиями</p>
+  </div>
+
+  <!-- Нижняя сцена: снег, ёлки, домик, подарки -->
+  <svg class="scene" viewBox="0 0 980 300" role="img" aria-label="Зимняя сцена: ёлки, домик и подарки">
+    <!-- сугробы -->
+    <ellipse cx="180" cy="300" rx="360" ry="90" fill="#EAF2FA"/>
+    <ellipse cx="620" cy="310" rx="420" ry="100" fill="#F6F9FC"/>
+    <ellipse cx="920" cy="300" rx="260" ry="80" fill="#DDE9F5"/>
+
+    <!-- домик -->
+    <rect x="700" y="180" width="130" height="80" rx="4" fill="#5B4636"/>
+    <path d="M692 182 L765 128 L838 182 Z" fill="#3D2F24"/>
+    <path d="M692 182 L765 128 L838 182 L830 186 L765 136 L700 186 Z" fill="#F6F9FC" opacity=".9"/>
+    <rect x="748" y="216" width="34" height="44" rx="3" fill="#E8C468"/>
+    <rect x="715" y="200" width="22" height="20" rx="3" fill="#F5DFA6"/>
+    <rect x="792" y="200" width="22" height="20" rx="3" fill="#F5DFA6"/>
+    <!-- дым -->
+    <path d="M788 120 C796 108 782 100 790 88 C797 78 786 72 792 62" fill="none" stroke="#C9D8E8" stroke-width="7" stroke-linecap="round" opacity=".8"/>
+    <path d="M800 122 C808 110 796 102 802 92" fill="none" stroke="#C9D8E8" stroke-width="6" stroke-linecap="round" opacity=".6"/>
+
+    <!-- большая ёлка -->
+    <rect x="96" y="238" width="14" height="26" fill="#5B4636"/>
+    <path d="M103 96 L52 180 L154 180 Z" fill="#2E7D4F"/>
+    <path d="M103 130 L44 232 L162 232 Z" fill="#35885A"/>
+    <path d="M103 168 L36 286 L170 286 Z" fill="#2E7D4F"/>
+    <!-- гирлянда на ёлке -->
+    <circle cx="103" cy="120" r="6" fill="#E8C468"/>
+    <circle cx="78" cy="176" r="6" fill="#C0392B"/>
+    <circle cx="128" cy="176" r="6" fill="#E8C468"/>
+    <circle cx="62" cy="232" r="6" fill="#C0392B"/>
+    <circle cx="103" cy="228" r="6" fill="#F5DFA6"/>
+    <circle cx="144" cy="232" r="6" fill="#E8C468"/>
+    <circle cx="86" cy="278" r="6" fill="#E8C468"/>
+    <circle cx="124" cy="280" r="6" fill="#C0392B"/>
+    <!-- звезда -->
+    <path d="M103 66 L109 84 L128 84 L113 96 L119 114 L103 103 L87 114 L93 96 L78 84 L97 84 Z" fill="#E8C468"/>
+
+    <!-- маленькая ёлка -->
+    <rect x="216" y="252" width="10" height="18" fill="#5B4636"/>
+    <path d="M221 176 L188 232 L254 232 Z" fill="#35885A"/>
+    <path d="M221 204 L180 272 L262 272 Z" fill="#2E7D4F"/>
+    <circle cx="221" cy="196" r="5" fill="#C0392B"/>
+    <circle cx="204" cy="252" r="5" fill="#E8C468"/>
+    <circle cx="240" cy="258" r="5" fill="#C0392B"/>
+
+    <!-- подарки -->
+    <rect x="560" y="246" width="58" height="44" rx="6" fill="#C0392B"/>
+    <rect x="583" y="246" width="12" height="44" fill="#E8C468"/>
+    <path d="M589 246 C580 234 596 228 589 240 Z" fill="#E8C468"/>
+    <path d="M589 246 C598 234 582 228 589 240 Z" fill="#E8C468"/>
+    <rect x="628" y="256" width="44" height="34" rx="5" fill="#35885A"/>
+    <rect x="645" y="256" width="10" height="34" fill="#F5DFA6"/>
+
+    <!-- фонарь -->
+    <rect x="470" y="196" width="5" height="80" fill="#3D2F24"/>
+    <path d="M458 196 L487 196 L481 176 L464 176 Z" fill="#3D2F24"/>
+    <rect x="464" y="200" width="17" height="22" rx="4" fill="#F5DFA6"/>
+    <ellipse cx="472" cy="212" rx="26" ry="22" fill="#F5DFA6" opacity=".22"/>
+
+    <!-- снеговик -->
+    <circle cx="360" cy="252" r="24" fill="#FFFFFF"/>
+    <circle cx="360" cy="216" r="17" fill="#FFFFFF"/>
+    <circle cx="360" cy="190" r="12" fill="#FFFFFF"/>
+    <circle cx="355" cy="188" r="2.5" fill="#3E332A"/>
+    <circle cx="365" cy="188" r="2.5" fill="#3E332A"/>
+    <path d="M360 194 L370 196 L360 198 Z" fill="#E8C468"/>
+    <path d="M348 212 L372 212" stroke="#C0392B" stroke-width="4" stroke-linecap="round"/>
+    <rect x="349" y="176" width="22" height="4" rx="2" fill="#3D2F24"/>
+    <path d="M352 176 C352 168 368 168 368 176 Z" fill="#3D2F24"/>
+    <circle cx="352" cy="214" r="2.5" fill="#3E332A"/>
+    <circle cx="368" cy="218" r="2.5" fill="#3E332A"/>
+  </svg>
+</div>
+
+<p class="hint">Пусть идёт снег ❄ Можно просто смотреть — он не заканчивается</p>
+
+<script>
+  // ===== Звёзды =====
+  const sky = document.getElementById("sky");
+  for (let i = 0; i < 60; i++) {
+    const star = document.createElement("span");
+    star.className = "star";
+    const size = Math.random() * 2.4 + 1;
+    star.style.width = size + "px";
+    star.style.height = size + "px";
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 55 + "vh";
+    star.style.animationDelay = (Math.random() * 3) + "s";
+    sky.appendChild(star);
+  }
+
+  // ===== Снег =====
+  const snow = document.getElementById("snow");
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  if (!reduced) {
+    for (let i = 0; i < 46; i++) {
+      const flake = document.createElement("span");
+      flake.className = "flake";
+      flake.textContent = "❄";
+      const size = Math.random() * 12 + 8;
+      flake.style.fontSize = size + "px";
+      flake.style.left = Math.random() * 100 + "vw";
+      flake.style.opacity = (Math.random() * 0.5 + 0.4).toFixed(2);
+      flake.style.animationDuration = (Math.random() * 9 + 8) + "s";
+      flake.style.animationDelay = -(Math.random() * 12) + "s";
+      snow.appendChild(flake);
+    }
+  } else {
+    // без движения — тихий статичный снег
+    for (let i = 0; i < 40; i++) {
+      const flake = document.createElement("span");
+      flake.className = "flake";
+      flake.textContent = "❄";
+      flake.style.fontSize = (Math.random() * 10 + 8) + "px";
+      flake.style.left = Math.random() * 100 + "vw";
+      flake.style.top = Math.random() * 100 + "vh";
+      flake.style.opacity = "0.6";
+      snow.appendChild(flake);
+    }
+  }
+</script>
+
+</body>
+</html>
