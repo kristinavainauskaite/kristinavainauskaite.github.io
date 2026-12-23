@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Днём святого Валентина! 💝</title>
+<style>
+  :root {
+    --rose: #ff9ec4;
+    --rose-deep: #e86a9b;
+    --wine-1: #2b0b1e;
+    --wine-2: #5c1f3f;
+    --text: #fff0f6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: var(--text);
+    background: linear-gradient(180deg, var(--wine-1) 0%, var(--wine-2) 60%, #2b0b1e 100%);
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---- искры (как звёзды, только тёплые) ---- */
+  .spark {
+    position: fixed;
+    background: #ffd6e8;
+    border-radius: 50%;
+    opacity: .8;
+    animation: twinkle 3.2s infinite ease-in-out;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: .15; }
+    50%      { opacity: .9; }
+  }
+
+  /* ---- поднимающиеся сердечки ---- */
+  .heart {
+    position: fixed;
+    bottom: -48px;
+    user-select: none;
+    pointer-events: none;
+    animation: rise linear infinite;
+    opacity: .85;
+  }
+  @keyframes rise {
+    to { transform: translateY(-115vh) rotate(18deg); }
+  }
+
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 16px;
+    z-index: 2;
+  }
+
+  .panel {
+    width: 100%;
+    max-width: 640px;
+    text-align: center;
+    background: rgba(60, 15, 40, .55);
+    border: 1px solid rgba(255, 158, 196, .4);
+    border-radius: 24px;
+    padding: 48px 28px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
+    backdrop-filter: blur(4px);
+  }
+
+  h1 {
+    font-size: clamp(28px, 6vw, 48px);
+    color: var(--rose);
+    text-shadow: 0 0 18px rgba(255, 158, 196, .55);
+    margin-bottom: 12px;
+  }
+
+  .name-line {
+    font-size: clamp(22px, 5vw, 36px);
+    color: #fff;
+    margin: 8px 0 20px;
+  }
+
+  .msg-line {
+    font-size: clamp(16px, 3.4vw, 20px);
+    font-style: italic;
+    color: #ffd6e8;
+    margin-bottom: 20px;
+  }
+  .msg-line::before { content: "« "; }
+  .msg-line::after  { content: " »"; }
+
+  .wishes {
+    font-size: clamp(15px, 3vw, 18px);
+    line-height: 1.7;
+    margin-bottom: 26px;
+  }
+
+  .big-heart {
+    font-size: 84px;
+    margin-bottom: 10px;
+    display: inline-block;
+    animation: beat 1.4s ease-in-out infinite;
+    filter: drop-shadow(0 0 22px rgba(255, 110, 170, .6));
+  }
+  @keyframes beat {
+    0%, 100% { transform: scale(1); }
+    14%      { transform: scale(1.22); }
+    28%      { transform: scale(1); }
+    42%      { transform: scale(1.16); }
+    60%      { transform: scale(1); }
+  }
+
+  .hint-tap {
+    font-size: 14px;
+    opacity: .7;
+    margin-bottom: 6px;
+  }
+
+  .date {
+    font-size: clamp(20px, 4vw, 26px);
+    color: var(--rose-deep);
+    letter-spacing: 4px;
+  }
+
+  /* ---- конструктор ---- */
+  .panel input {
+    width: 100%;
+    max-width: 360px;
+    padding: 14px 18px;
+    font-size: 17px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 158, 196, .55);
+    background: rgba(255, 255, 255, .08);
+    color: var(--text);
+    outline: none;
+    margin-bottom: 14px;
+  }
+  .panel input::placeholder { color: rgba(255, 240, 246, .5); }
+
+  .btn {
+    display: inline-block;
+    padding: 14px 32px;
+    font-size: 17px;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--rose), var(--rose-deep));
+    color: #3a0d24;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .btn:hover  { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(232, 106, 155, .45); }
+  .btn:active { transform: translateY(0); }
+
+  .link-box { margin-top: 22px; display: none; }
+  .link-box a {
+    color: var(--rose);
+    word-break: break-all;
+    font-size: 14px;
+  }
+  .hint { margin-top: 14px; font-size: 13px; opacity: .75; }
+  .copied { color: #8fe3a5; font-size: 14px; margin-top: 10px; }
+
+  footer {
+    text-align: center;
+    padding: 18px;
+    font-size: 13px;
+    opacity: .8;
+    z-index: 2;
+  }
+  footer a { color: var(--rose); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  [hidden] { display: none !important; }
+
+  /* ---- разлетающиеся сердечки при клике ---- */
+  .burst {
+    position: fixed;
+    pointer-events: none;
+    z-index: 10;
+  }
+</style>
+</head>
+<body>
+
+<main>
+  <!-- Конструктор: показывается без параметра ?to= -->
+  <section class="panel" id="builder">
+    <div class="big-heart">💗</div>
+    <h1>Создайте валентинку</h1>
+    <p class="wishes">Впишите имя и тёплые слова — получите ссылку<br>на персональную открытку к 14 февраля</p>
+    <input id="nameInput" type="text" maxlength="40" placeholder="Имя любимого человека" autocomplete="off">
+    <input id="msgInput" type="text" maxlength="120" placeholder="Пара тёплых слов (необязательно)" autocomplete="off">
+    <br>
+    <button class="btn" id="makeBtn">Создать открытку</button>
+
+    <div class="link-box" id="linkBox">
+      <p class="hint">Готово! Отправьте эту ссылку адресату:</p>
+      <p><a id="cardLink" href="#"></a></p>
+      <button class="btn" id="copyBtn" style="margin-top:14px">Скопировать ссылку</button>
+      <p class="copied" id="copiedMsg" hidden>Ссылка скопирована ✔</p>
+    </div>
+  </section>
+
+  <!-- Сама открытка: показывается при наличии параметра ?to= -->
+  <section class="panel" id="card" hidden>
+    <div class="big-heart">💝</div>
+    <h1>С Днём святого Валентина!</h1>
+    <p class="name-line" id="greetingName"></p>
+    <p class="msg-line" id="greetingMsg" hidden></p>
+    <p class="wishes">
+      Пусть этот день будет тёплым и светлым,<br>
+      а любовь — рядом каждый день года!<br>
+      Счастья вам и вашим близким.
+    </p>
+    <p class="hint-tap">Нажмите anywhere — сердце ответит 💕</p>
+    <p class="date">✨ 14.02 ✨</p>
+  </section>
+</main>
+
+<footer>
+  Открытку сделал веб-разработчик — <a href="https://kristinavainauskaite.github.io/">портфолио здесь</a>
+</footer>
+
+<script>
+  // ---------- Искры и поднимающиеся сердечки ----------
+  (function decorate() {
+    var sky = document.body;
+    var emojis = ["💗", "💕", "💖", "❤️", "🩷"];
+
+    for (var i = 0; i < 70; i++) {
+      var spark = document.createElement("span");
+      spark.className = "spark";
+      var size = Math.random() * 2.5 + 1;
+      spark.style.width = size + "px";
+      spark.style.height = size + "px";
+      spark.style.left = Math.random() * 100 + "%";
+      spark.style.top = Math.random() * 100 + "%";
+      spark.style.animationDelay = (Math.random() * 3) + "s";
+      sky.appendChild(spark);
+    }
+
+    for (var j = 0; j < 22; j++) {
+      var heart = document.createElement("div");
+      heart.className = "heart";
+      heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      heart.style.left = Math.random() * 100 + "%";
+      heart.style.fontSize = (Math.random() * 22 + 14) + "px";
+      heart.style.animationDuration = (Math.random() * 9 + 8) + "s";
+      heart.style.animationDelay = (Math.random() * 12) + "s";
+      sky.appendChild(heart);
+    }
+  })();
+
+  // ---------- Режимы: конструктор или открытка ----------
+  var params = new URLSearchParams(window.location.search);
+  var name = (params.get("to") || "").trim();
+  var msg = (params.get("msg") || "").trim();
+
+  var builder = document.getElementById("builder");
+  var card = document.getElementById("card");
+
+  if (name) {
+    builder.hidden = true;
+    card.hidden = false;
+    document.getElementById("greetingName").textContent = name + "! 💖";
+    if (msg) {
+      var msgEl = document.getElementById("greetingMsg");
+      msgEl.hidden = false;
+      // textContent, а не innerHTML — чужой ввод не сломает страницу
+      msgEl.textContent = msg;
+    }
+    document.title = "Для " + name + " 💝";
+  }
+
+  // ---------- Конструктор ----------
+  var linkBox = document.getElementById("linkBox");
+  var cardLink = document.getElementById("cardLink");
+
+  function buildUrl() {
+    var value = document.getElementById("nameInput").value.trim();
+    if (!value) {
+      document.getElementById("nameInput").focus();
+      return null;
+    }
+    var url = window.location.origin + window.location.pathname +
+      "?to=" + encodeURIComponent(value);
+    var msgValue = document.getElementById("msgInput").value.trim();
+    if (msgValue) url += "&msg=" + encodeURIComponent(msgValue);
+    return url;
+  }
+
+  document.getElementById("makeBtn").addEventListener("click", function () {
+    var url = buildUrl();
+    if (!url) return;
+    cardLink.textContent = url;
+    cardLink.href = url;
+    linkBox.style.display = "block";
+  });
+
+  // Enter в поле имени тоже создаёт ссылку
+  document.getElementById("nameInput").addEventListener("keydown", function (e) {
+    if (e.key === "Enter") document.getElementById("makeBtn").click();
+  });
+
+  // ---------- Копирование ссылки ----------
+  document.getElementById("copyBtn").addEventListener("click", function () {
+    var text = cardLink.href;
+
+    function showOk() {
+      var msgEl = document.getElementById("copiedMsg");
+      msgEl.hidden = false;
+      setTimeout(function () { msgEl.hidden = true; }, 2000);
+    }
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(showOk).catch(function () { fallbackCopy(text, showOk); });
+    } else {
+      fallbackCopy(text, showOk);
+    }
+  });
+
+  function fallbackCopy(text, onSuccess) {
+    var tmp = document.createElement("textarea");
+    tmp.value = text;
+    tmp.style.position = "fixed";
+    tmp.style.opacity = "0";
+    document.body.appendChild(tmp);
+    tmp.select();
+    try {
+      document.execCommand("copy");
+      onSuccess();
+    } catch (e) { /* пусто: старые браузеры */ }
+    document.body.removeChild(tmp);
+  }
+
+  // ---------- Букет сердечек по клику (только в режиме открытки) ----------
+  document.addEventListener("click", function (e) {
+    if (builder.hidden === false) return; // в конструкторе не рассыпаем
+
+    var count = 14;
+    for (var i = 0; i < count; i++) {
+      var heart = document.createElement("span");
+      heart.className = "burst";
+      heart.textContent = ["💗", "💕", "💖", "❤️"][i % 4];
+      heart.style.fontSize = (Math.random() * 14 + 14) + "px";
+      heart.style.left = e.clientX + "px";
+      heart.style.top = e.clientY + "px";
+      document.body.appendChild(heart);
+
+      var dx = (Math.random() - 0.5) * 220;
+      var dy = -(Math.random() * 180 + 60);
+      var rot = (Math.random() - 0.5) * 90;
+
+      heart.animate(
+        [
+          { transform: "translate(-50%, -50%) scale(.4)", opacity: 1 },
+          { transform: "translate(calc(-50% + " + dx + "px), calc(-50% + " + dy + "px)) rotate(" + rot + "deg) scale(1.1)", opacity: 0 }
+        ],
+        { duration: 900 + Math.random() * 500, easing: "cubic-bezier(.2,.7,.3,1)" }
+      ).onfinish = (function (el) { return function () { el.remove(); }; })(heart);
+    }
+  });
+</script>
+
+</body>
+</html>
